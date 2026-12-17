@@ -1,0 +1,47 @@
+[
+    {
+        "question": "What is diabetes?",
+        "relevant_chunk_ids": [
+            0,
+            1
+        ]
+    },
+    {
+        "question": "What is type 2 diabetes?",
+        "relevant_chunk_ids": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "question": "What is insulin resistance?",
+        "relevant_chunk_ids": [
+            4
+        ]
+    },
+    {
+        "question": "What is the role of insulin?",
+        "relevant_chunk_ids": [
+            0,
+            2,
+            6,
+            7,
+            16
+        ]
+    },
+    {
+        "question": "What are the different types of diabetes?",
+        "relevant_chunk_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+        ]
+    },
+    {
+        "question": "What is linear algebra?",
+        "relevant_chunk_ids": []
+    }
+]
