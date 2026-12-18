@@ -33,6 +33,41 @@ def initialize_knowledge_base():
 index, chunks = initialize_knowledge_base()
 
 
+# ==========================================
+# KNOWLEDGE BASE DIAGNOSTICS
+# ==========================================
+
+st.sidebar.title("Knowledge Base Status")
+
+st.sidebar.metric(
+    "FAISS vectors loaded",
+    index.ntotal
+)
+
+st.sidebar.metric(
+    "Chunks loaded",
+    len(chunks)
+)
+
+new_pdf_sources = sorted({
+    chunk["source_file"]
+    for chunk in chunks
+    if chunk.get("source_file", "").startswith(
+        "Diabetes_Glucose_Knowledge_Base"
+    )
+})
+
+st.sidebar.write("New PDFs detected:")
+
+for source in new_pdf_sources:
+    st.sidebar.success(source)
+
+if index.ntotal != len(chunks):
+    st.sidebar.error("FAISS and chunks.json counts do not match!")
+else:
+    st.sidebar.success("FAISS and chunks are synchronized.")
+
+
 # Initialize conversation history
 if "messages" not in st.session_state:
     st.session_state.messages = []
